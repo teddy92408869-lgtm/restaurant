@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>餐廳視覺化巡檢系統</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 20px; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa; 
+            text-align: center; 
+        }
+        h2 { color: #333; margin-bottom: 5px; font-size: 1.4rem; }
+        p { color: #666; margin-top: 0; margin-bottom: 20px; font-size: 0.9rem; }
+        .container { 
+            max-width: 100%; 
+            display: inline-block;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        img { 
+            max-width: 100%; 
+            height: auto; 
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>餐廳空間視覺化巡檢</h2>
+    <p>📱 請直接點擊圖片中的區域（外圍 / 大廳 / 廚房）開始填寫巡檢表</p>
+
+    <div class="container">
+        <img src="plan.jpg.png" usemap="#image-map">
+
+        <map name="image-map">
+            <area target="_blank" alt="外圍" title="外圍" href="https://您的Lark表單網址_外圍" coords="34,44,270,350" shape="rect">
+            <area target="_blank" alt="大廳" title="大廳" href="https://您的Lark表單網址_大廳" coords="290,44,580,350" shape="rect">
+            <area target="_blank" alt="廚房" title="廚房" href="https://您的Lark表單網址_廚房" coords="600,44,900,350" shape="rect">
+        </map>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-rwdImageMaps/1.6/jquery.rwdImageMaps.min.js"></script>
+    <script>
+        $(document).ready(function(e) {
+            $('img[usemap]').rwdImageMaps();
+        });
+    </script>
+</body>
+</html>
